@@ -275,6 +275,8 @@ function runUrl(url){
         workerPath: 'ocr/worker.min.js',
         corePath: 'ocr/core',
         langPath: 'ocr/lang',
+        workerBlobURL: false,
+        gzip: true,
         logger: function(m){
           if(m.status==='recognizing text') prog(0.35+0.6*m.progress,'بنقرا الورقة… '+Math.round(m.progress*100)+'%');
           else if(m.progress!=null) prog(0.1+0.25*m.progress,'بنجهّز القارئ…');
@@ -306,9 +308,11 @@ function runUrl(url){
     window.__ocrLast={rows:rows, mean:Math.round(mean), text:(data.text||'').slice(0,3000)};
   }).catch(function(err){
     ST.busy=false; progDone();
+    try{ console.warn('ocr-fail', err && (err.message||err)); }catch(e){}
     $('ocrWarn').hidden=false;
     $('ocrWarn').innerHTML='<b>القارئ مشتغلش.</b> لو أول مرة بتفتح الميزة دي محتاجة نت مرة واحدة عشان تحمّل القارئ، بعد كده بتشتغل أوفلاين. '
-      + 'في كل الأحوال تقدر تكتب الأرقام بإيدك في الجدول تحت وتحسب عادي.';
+      + 'في كل الأحوال تقدر تكتب الأرقام بإيدك في الجدول تحت وتحسب عادي.'
+      + (err && err.message ? '<br><span class="muted small" style="direction:ltr;display:block;text-align:left">'+String(err.message).slice(0,200)+'</span>' : '');
     ST.rows=[]; drawRows();
   });
 }
