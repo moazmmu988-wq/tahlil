@@ -263,23 +263,20 @@ function runUrl(url){
   ST.busy=true; ST.rows=[]; ST.lastText='';
   $('ocrOut').innerHTML=''; $('ocrTableWrap').hidden=true; $('ocrWarn').hidden=true;
   var shot=$('ocrShot'); shot.hidden=false; $('ocrImg').src=url;
-  prog(0.02,'بنجهّز الصورة…');
-  prepImage(url).then(function(clean){
-    prog(0.08,'بنحمّل قارئ الأرقام (أول مرة بس، بعد كده محفوظ على جهازك)…');
-    return loadScript('ocr/tesseract.min.js').then(function(){ return clean || url; });
-  }).then(function(img){
+  prog(0.05,'بنجهّز الصورة…');
+  loadScript('ocr/tesseract.min.js').then(function(){
     if(!window.Tesseract) throw new Error('no-engine');
+    prog(0.15,'بنجهّز القارئ…');
     var opts={
       workerPath: 'ocr/worker.min.js',
       corePath: 'ocr/core',
       langPath: 'ocr/lang',
       workerBlobURL: false,
       logger: function(m){
-        if(m.status==='recognizing text') prog(0.35+0.6*(m.progress||0),'بنقرا الورقة… '+Math.round((m.progress||0)*100)+'%');
-        else prog(0.12+0.2*(m.progress||0),'بنجهّز القارئ…');
+        if(m.status==='recognizing text') prog(0.4+0.55*(m.progress||0),'بنقرا الورقة… '+Math.round((m.progress||0)*100)+'%');
       }
     };
-    return Tesseract.recognize(img, 'eng', opts);
+    return Tesseract.recognize(url, 'eng', opts);
   }).then(function(res){
     var data=res.data||{};
     var rows=rowsFromResult(data);
