@@ -148,3 +148,60 @@ h3.sec{font-family:var(--sans);font-size:.78rem;letter-spacing:.06em;color:var(-
 .welcome-skip{flex:1;padding:11px;border:1px solid var(--rule-strong);background:#fff;color:var(--muted);border-radius:3px;font-family:inherit;font-size:.95rem;cursor:pointer}
 .welcome-note{color:var(--muted);font-size:.76rem;line-height:1.8;margin:14px 0 0}
 .greet{font-family:var(--serif);color:var(--accent);font-size:.92rem;margin:4px 0 0}
+
+/* ---------- قراءة ورقة تحليل من صورة ---------- */
+.ocrpick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.btn.file{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;margin:0;
+          padding:10px 14px;font-size:.9rem;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border-color:var(--rule-strong)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.big{margin-top:14px;padding:13px;font-size:1rem}
+.ocrnote{background:#fff;border:1px solid var(--rule-strong);border-inline-start:3px solid var(--rule-strong);
+         padding:11px 13px;margin:14px 0 0;font-size:.87rem;line-height:1.9;color:var(--ink-2)}
+.ocrprog{margin:16px 0 0}
+.ocrprog .bar{height:4px;background:var(--rule);overflow:hidden}
+.ocrprog .bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.ocrprog p{margin:8px 0 0;font-size:.84rem;color:var(--muted)}
+.ocrshot{margin:16px 0 0;text-align:center}
+.ocrshot img{max-width:100%;max-height:320px;border:1px solid var(--rule-strong);background:#fff}
+.ocrtablewrap{overflow-x:auto;border:1px solid var(--rule-strong);margin-top:12px;-webkit-overflow-scrolling:touch}
+.ocrtable{width:100%;border-collapse:collapse;font-size:.86rem;min-width:620px}
+.ocrtable th{background:#f7f8f9;font-weight:700;font-size:.74rem;letter-spacing:.04em;color:var(--muted);
+             text-align:start;padding:8px 8px;border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+.ocrtable td{padding:4px 6px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.ocrtable tr:last-child td{border-bottom:0}
+.ocrtable input.ci{width:100%;border:0;border-bottom:1px solid var(--rule);background:#fff;font-family:inherit;
+                   font-size:.88rem;padding:6px 4px;color:var(--ink);border-radius:0}
+.ocrtable input.ci:focus{outline:0;border-bottom:1px solid var(--accent);background:var(--accent-soft)}
+.ocrtable input.nm{min-width:150px}
+.ocrtable input.v{min-width:70px;font-weight:700}
+.ocrtable input.u{min-width:78px;direction:ltr;text-align:start}
+.ocrtable input.lo,.ocrtable input.hi{min-width:58px;direction:ltr;text-align:start}
+.ocrtable .del{border:1px solid var(--rule-strong);background:#fff;color:var(--muted);width:26px;height:26px;
+               line-height:1;border-radius:3px;cursor:pointer;font-size:1rem;padding:0}
+.ocrtable .del:hover{color:var(--danger);border-color:var(--danger-line)}
+.conf{display:inline-block;font-size:.72rem;padding:2px 7px;border:1px solid var(--rule-strong);border-radius:3px;
+      white-space:nowrap;color:var(--muted)}
+.conf.hi{color:var(--accent);border-color:#b8c6d4;background:var(--accent-soft)}
+.conf.mid{color:#7a5b00;border-color:#e0cf9a;background:#fffaf0}
+.conf.low{color:var(--danger);border-color:var(--danger-line);background:var(--danger-bg);font-weight:700}
+.conf.none{color:var(--muted)}
+.ocrbtns{display:flex;gap:8px;margin-top:12px}
+.ocrbtns .btn{margin-top:0;width:auto;padding:9px 14px;font-size:.88rem}
+.rcard{background:#fff;border:1px solid var(--rule-strong);border-inline-start:3px solid var(--rule-strong);
+       padding:14px 16px;margin-top:14px}
+.rcard.ok{border-inline-start-color:var(--accent)}
+.rcard.up,.rcard.down{border-inline-start-color:var(--danger-line);background:#fffdfd}
+.rcard .rtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rcard .rtop b{font-family:var(--serif);font-size:1.06rem}
+.rcard p{margin:8px 0 0;font-size:.92rem;line-height:1.9}
+.rcard .rval{font-size:.94rem}
+.rcard .rval b{font-size:1.06rem}
+.stat{font-size:.74rem;padding:2px 8px;border:1px solid var(--rule-strong);border-radius:3px;font-weight:700}
+.stat.ok{color:var(--accent);background:var(--accent-soft);border-color:#b8c6d4}
+.stat.up,.stat.down{color:#fff;background:var(--danger);border-color:var(--danger)}
+.stat.na{color:var(--muted)}
+.flagline{margin-top:10px;background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:3px;
+          padding:9px 12px;color:#7a0f0f;font-weight:700;font-size:.88rem;line-height:1.85}
+.small{font-size:.82rem}
+.rcard .small a{color:var(--accent)}
