@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دليل التحاليل الطبية</title>
+<meta name="description" content="اكتب اسم التحليل، وشوف بيقس إيه والمعدل الطبيعي">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="icon-192.png" alt="" width="34" height="34">
+    <div>
+      <h1>دليل التحاليل الطبية</h1>
+      <p class="sub">اكتب اسم التحليل، وشوف بيقس إيه والمعدل الطبيعي</p>
+    </div>
+  </div>
+  <div class="searchwrap">
+    <input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="مثلاً: كرياتينين، أو صورة دم" aria-label="بحث">
+    <button id="clear" class="clear" hidden aria-label="مسح">×</button>
+  </div>
+  <div id="chips" class="chips"></div>
+</header>
+
+<main id="main">
+  <section id="home">
+    <div id="hint" class="hint">
+      <p><b>56</b> تحليل شائع، بالعربي، بمعدلات مرجعية موثّقة. شغال أوفلاين على الموبايل.</p>
+    </div>
+    <ul id="results" class="results"></ul>
+    <p id="more" class="more" hidden></p>
+    <div id="empty" class="empty" hidden>
+      <p>مفيش نتيجة بالاسم ده.</p>
+      <p class="muted">جرّب كلمة تانية أو اكتب جزء من الاسم.</p>
+    </div>
+  </section>
+  <section id="detail" hidden></section>
+</main>
+
+<footer class="foot">
+  <p class="warn">⚠️ المعدلات بتختلف من معمل للتاني، والشرح هنا للفهم مش تشخيص. ورقة تحليلك هي المرجع، والدكتور هو اللي يفسّرها.</p>
+  <p><a href="#" id="srcLink">المصادر وآخر تحديث</a> · <span id="upd"></span></p>
+</footer>
+
+<div id="srcModal" class="modal" hidden>
+  <div class="modalbox">
+    <h2>المصادر</h2>
+    <div id="srcBody"></div>
+    <button id="closeModal" class="btn">تمام</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
