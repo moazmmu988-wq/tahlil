@@ -127,3 +127,24 @@ h3.sec{font-family:var(--sans);font-size:.78rem;letter-spacing:.06em;color:var(-
   .card .nm{font-size:1.02rem}
   .kv li span:first-child{min-width:42%}
 }
+
+/* ---------- سطر صاحب الموقع ---------- */
+.credit{margin:14px 0 0;font-size:.78rem;letter-spacing:.03em;color:var(--muted);line-height:1.8}
+.credit a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-strong);padding-bottom:1px;direction:ltr;display:inline-block}
+.credit a:hover{border-bottom-color:var(--accent)}
+
+/* ---------- الختم ---------- */
+.seal{display:block;width:76px;height:76px;margin:0 auto 8px;opacity:.92}
+.welcome{position:fixed;inset:0;background:#fff;z-index:40;display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}
+.welcome-card{width:100%;max-width:430px;border:1px solid var(--rule-strong);border-radius:3px;padding:26px 22px 20px;text-align:center;background:#fff}
+.welcome-seal{width:104px;height:104px;margin:0 auto 10px;display:block}
+.welcome h2{font-family:var(--serif);font-size:1.45rem;margin:0 0 6px;color:var(--ink)}
+.welcome-sub{color:var(--muted);font-size:.9rem;line-height:1.9;margin:0 0 18px}
+.welcome-label{display:block;text-align:start;font-size:.78rem;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.welcome-input{width:100%;padding:11px 13px;border:1px solid var(--rule-strong);border-radius:3px;font-family:inherit;font-size:1rem;background:#fff;color:var(--ink);outline:none}
+.welcome-input:focus{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.welcome-actions{display:flex;gap:8px;margin-top:14px}
+.welcome-go{flex:2;padding:11px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:3px;font-family:inherit;font-size:.95rem;cursor:pointer}
+.welcome-skip{flex:1;padding:11px;border:1px solid var(--rule-strong);background:#fff;color:var(--muted);border-radius:3px;font-family:inherit;font-size:.95rem;cursor:pointer}
+.welcome-note{color:var(--muted);font-size:.76rem;line-height:1.8;margin:14px 0 0}
+.greet{font-family:var(--serif);color:var(--accent);font-size:.92rem;margin:4px 0 0}
