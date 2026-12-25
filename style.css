@@ -205,3 +205,8 @@ h3.sec{font-family:var(--sans);font-size:.78rem;letter-spacing:.06em;color:var(-
           padding:9px 12px;color:#7a0f0f;font-weight:700;font-size:.88rem;line-height:1.85}
 .small{font-size:.82rem}
 .rcard .small a{color:var(--accent)}
+
+/* ---------- قصدك كذا؟ ---------- */
+.sugg{list-style:none;padding:16px 4px}
+.sugg .stitle{font-family:var(--sans);font-size:.78rem;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:10px}
+.sugg .srow{display:flex;gap:8px;flex-wrap:wrap}
