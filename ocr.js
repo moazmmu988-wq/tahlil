@@ -269,23 +269,17 @@ function runUrl(url){
     return loadScript('ocr/tesseract.min.js').then(function(){ return clean || url; });
   }).then(function(img){
     if(!window.Tesseract) throw new Error('no-engine');
-    var worker=ST.worker;
-    if(!worker){
-      return Tesseract.createWorker('eng', 1, {
-        workerPath: 'ocr/worker.min.js',
-        corePath: 'ocr/core',
-        langPath: 'ocr/lang',
-        workerBlobURL: false,
-        gzip: true,
-        logger: function(m){
-          if(m.status==='recognizing text') prog(0.35+0.6*m.progress,'بنقرا الورقة… '+Math.round(m.progress*100)+'%');
-          else if(m.progress!=null) prog(0.1+0.25*m.progress,'بنجهّز القارئ…');
-        }
-      }).then(function(w){ ST.worker=w; return w; });
-    }
-    return worker;
-  }).then(function(worker){
-    return worker.recognize(img);
+    var opts={
+      workerPath: 'ocr/worker.min.js',
+      corePath: 'ocr/core',
+      langPath: 'ocr/lang',
+      workerBlobURL: false,
+      logger: function(m){
+        if(m.status==='recognizing text') prog(0.35+0.6*(m.progress||0),'بنقرا الورقة… '+Math.round((m.progress||0)*100)+'%');
+        else prog(0.12+0.2*(m.progress||0),'بنجهّز القارئ…');
+      }
+    };
+    return Tesseract.recognize(img, 'eng', opts);
   }).then(function(res){
     var data=res.data||{};
     var rows=rowsFromResult(data);
