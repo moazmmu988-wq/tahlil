@@ -271,7 +271,6 @@ function runUrl(url){
       workerPath: 'ocr/worker.min.js',
       corePath: 'ocr/core',
       langPath: 'ocr/lang',
-      workerBlobURL: false,
       logger: function(m){
         if(m.status==='recognizing text') prog(0.4+0.55*(m.progress||0),'بنقرا الورقة… '+Math.round((m.progress||0)*100)+'%');
       }
