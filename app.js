@@ -11,28 +11,6 @@ function norm(s){
 }
 function key(s){ return norm(s).replace(/[اي]/g,'').replace(/ /g,''); }
 
-/* ---- مسافة تعديل (Damerau) للبحث المتسامح ---- */
-function dl(a,b,max){
-  var la=a.length, lb=b.length;
-  if (Math.abs(la-lb) > max) return max+1;
-  var prev2=null, prev=new Array(lb+1), cur=new Array(lb+1), i, j;
-  for (j=0;j<=lb;j++) prev[j]=j;
-  for (i=1;i<=la;i++){
-    cur[0]=i; var best=cur[0];
-    for (j=1;j<=lb;j++){
-      var cost = a.charAt(i-1)===b.charAt(j-1) ? 0 : 1;
-      var v = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+cost);
-      if (i>1 && j>1 && a.charAt(i-1)===b.charAt(j-2) && a.charAt(i-2)===b.charAt(j-1)){
-        var t = prev2[j-2]+1; if (t<v) v=t;
-      }
-      cur[j]=v; if (v<best) best=v;
-    }
-    if (best>max) return max+1;
-    prev2=prev; prev=cur; cur=new Array(lb+1);
-  }
-  return prev[lb];
-}
-
 var kT = [], kE = [], kG = [];
 for (var i=0;i<N;i++){
   var it = IT[i];
@@ -81,34 +59,6 @@ function search(raw){
     else if(kG[i].indexOf(kq)>-1) s=60;
     if(s) out.push([s,i]);
   }
-  if(out.length < 3 && kq.length >= 3){
-    var c0=kq.charAt(0), L0=kq.length;
-    for(var z=0;z<N;z++){
-      var kz=kT[z]; if(!kz) continue;
-      if(Math.abs(kz.length-L0)>2) continue;
-      if(kz.charAt(0)!==c0 && kz.charAt(kz.length-1)!==kq.charAt(L0-1)) continue;
-      var dz=dl(kq,kz,2);
-      if(dz<=2) out.push([62-dz*8,z]);
-    }
-    out.sort(function(a,b){ return b[0]-a[0] || a[1]-b[1]; });
-  }
-  if(!out.length && kq.length>=3){
-    var sg=[], seen={};
-    for(var y=0;y<N;y++){
-      var ky=kT[y]; if(!ky||seen[y]) continue;
-      if(Math.abs(ky.length-kq.length)>2) continue;
-      var dy=dl(kq,ky,2);
-      if(dy<=2){ sg.push([dy,y]); seen[y]=1; }
-    }
-    sg.sort(function(a,b){ return a[0]-b[0]; });
-    if(sg.length){
-      resEl.innerHTML='<li class="sugg"><div class="stitle">قصدك كذا؟</div><div class="srow">'
-        + sg.slice(0,3).map(function(x){ return '<button class="chip" type="button" data-sg="'+x[1]+'">'+IT[x[1]].t+'</button>'; }).join('')
-        + '</div></li>';
-      emptyEl.hidden=true; moreEl.hidden=true;
-      return;
-    }
-  }
   out.sort(function(a,b){ return b[0]-a[0] || a[1]-b[1]; });
   var LIMIT=40, show=out.slice(0,LIMIT);
   resEl.innerHTML = show.map(function(x){ return cardHtml(x[1]); }).join('');
@@ -140,8 +90,6 @@ function route(){
 }
 window.addEventListener('hashchange', route);
 resEl.addEventListener('click', function(e){
-  var sg=e.target.closest('[data-sg]');
-  if(sg){ var ix=+sg.getAttribute('data-sg'); qEl.value=IT[ix].t; search(qEl.value); return; }
   var li=e.target.closest('.card'); if(!li) return;
   location.hash='d/'+li.getAttribute('data-i');
 });
