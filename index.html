@@ -7,9 +7,9 @@
 <meta name="description" content="اكتب اسم التحليل، وشوف بيقس إيه والمعدل الطبيعي">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="stylesheet" href="style.css?v=14">
 <style>:root{--brand:#1d4ed8;--brand-soft:#dfe6f9}</style>
 </head>
 <body>
@@ -33,6 +33,7 @@
     <div id="hint" class="hint">
       <p><b>79</b> تحليل شائع، بالعربي، بمعدلات مرجعية موثّقة. شغال أوفلاين على الموبايل.</p>
     </div>
+    <div class="ocrpick"><button class="btn" id="openNearby" type="button">📍 أقرب مكان ليّا</button></div>
     <ul id="results" class="results"></ul>
     <p id="more" class="more" hidden></p>
     <div id="empty" class="empty" hidden>
@@ -46,6 +47,7 @@
 <footer class="foot">
   <p class="warn">⚠️ المعدلات بتختلف من معمل للتاني، والشرح هنا للفهم مش تشخيص. ورقة تحليلك هي المرجع، والدكتور هو اللي يفسّرها.</p>
   <p><a href="#" id="srcLink">المصادر وآخر تحديث</a> · <span id="upd"></span></p>
+<img class="seal" src="seal-512.png" alt="">
 <p class="credit"><a href="https://www.instagram.com/moaz_.3mk?avpt=OGc1b2h3ZHpwZWV2" target="_blank" rel="noopener">moaz_.3mk@</a></p>
 </footer>
 
@@ -58,6 +60,11 @@
 </div>
 
 <script src="data.js?v=2"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=9"></script>
+<script src="ranges.js"></script>
+<script src="ocr.js?v=2"></script>
+<script src="welcome.js?v=1"></script>
+<script>window.NEARBY={"title":"أقرب معمل أو صيدلية أو مستشفى","kinds":[{"key":"pharmacy","label":"صيدلية","osm":["[\"amenity\"=\"pharmacy\"]"],"radius":1500},{"key":"lab","label":"معمل تحاليل","osm":["[\"healthcare\"=\"laboratory\"]","[\"amenity\"=\"clinic\"]"],"radius":2500},{"key":"hospital","label":"مستشفى","osm":["[\"amenity\"=\"hospital\"]"],"radius":3000}]};</script>
+<script src="nearby.js?v=1"></script>
 </body>
 </html>
